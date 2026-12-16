@@ -277,7 +277,13 @@
     const p=findPost(postId); if(!p) return
     editing={id:postId}; replyingTo=null
     composerTitle.textContent='게시물 수정'
-    const opt=Array.from(authorIn.options).find(o=>o.value===p.author)
+    let opt=Array.from(authorIn.options).find(o=>o.value===p.author)
+    if(!opt && typeof p.author==='string' && p.author.length>0){
+      opt=new Option(p.author, p.author)
+      opt.disabled=true
+      opt.hidden=true
+      authorIn.add(opt)
+    }
     if(opt){ authorIn.value=opt.value; authorIn.dispatchEvent(new Event('change')) }
     titleIn.value=p.title; contentIn.value=p.content
     if(p.sex){ const r=document.querySelector('input[name="sex"][value="'+p.sex+'"]'); if(r) r.checked=true }
